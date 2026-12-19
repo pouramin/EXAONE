@@ -1,6 +1,5 @@
 'use strict';
-// Set to the published YouTube URL when the walkthrough is available.
-const videoURL = '';
+const videoURL = 'https://www.youtube.com/watch?v=chmipIt_-s8';
 const byId = id => document.getElementById(id);
 const root = document.documentElement;
 const config = JSON.parse(byId('json').textContent);
