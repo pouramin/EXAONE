@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-EXAONE in OpenCode · TunnelLab</title>
+<meta name="description" content="Set up LG K-EXAONE in OpenCode on Windows. Get the two-account configuration and Subtitle QC, the offline SRT editor from the TunnelLab coding test.">
+<link rel="canonical" href="https://pouramin.dev/EXAONE/">
+<meta property="og:title" content="K-EXAONE in OpenCode · TunnelLab">
+<meta property="og:image" content="https://pouramin.dev/EXAONE/video.webp">
+<meta property="og:url" content="https://pouramin.dev/EXAONE/">
+<meta name="theme-color" content="#f7f9fd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234265d6'/%3E%3Ctext x='7' y='27' font-family='Arial' font-weight='bold' font-size='20' fill='white'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="subs" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h2m4 0h6M6 16h7m3 0h2"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M9 3H8Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3h1m6-18h1q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3h-1"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" dir="ltr" href="#top"><b>TL</b><span>TunnelLab<small>CODE LAB</small></span></a>
+<nav><a href="#downloads"><span class="en">Downloads</span><span class="fa" dir="rtl">دانلودها</span></a><a href="#setup"><span class="en">Windows setup</span><span class="fa" dir="rtl">راهنمای ویندوز</span></a><a href="#video"><span class="en">Video</span><span class="fa" dir="rtl">ویدیو</span></a><a href="#faq"><span class="en">FAQ</span><span class="fa" dir="rtl">سؤالات متداول</span></a></nav>
+<button id="lang" class="btn" type="button"><svg><use href="#globe"/></svg><span lang="fa" dir="rtl">فارسی</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i><span class="en">LG AI Research</span><span class="fa" dir="rtl">هوش مصنوعی ال‌جی</span></div>
+<h1 dir="ltr">K-EXAONE<br><span class="en">in </span><em>OpenCode</em><strong>.</strong></h1>
+<p><span class="en">Connect LG’s 750B model to OpenCode on Windows. Set up two accounts, then try the subtitle editor built in our coding test.</span><span class="fa" dir="rtl">مدل 750 میلیارد پارامتری ال‌جی رو روی ویندوز به اوپن‌کد وصل کن. دو حساب رو تنظیم کن و ابزار ویرایش زیرنویس رو که توی ویدیو ساختیم، امتحان کن.</span></p>
+<div class="actions"><a class="btn primary" href="#setup"><span class="en">Start setup</span><span class="fa" dir="rtl">شروع راه‌اندازی</span> <span aria-hidden="true">↓</span></a>
+<a class="btn" href="#downloads"><svg><use href="#dl"/></svg><span class="en">Downloads</span><span class="fa" dir="rtl">دانلود فایل‌ها</span></a></div>
+</div>
+<div class="art"><div class="editor" dir="ltr">
+<div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><b>opencode.json</b><svg><use href="#code"/></svg></div>
+<div class="tabs"><button data-profile="1" aria-pressed="true"><span class="en">Account 1</span><span class="fa" dir="rtl">حساب 1</span></button><button data-profile="2" aria-pressed="false"><span class="en">Account 2</span><span class="fa" dir="rtl">حساب 2</span></button></div>
+<pre aria-live="polite"><code><span>{</span>
+  <b>"model"</b>: <i id="model">"exaone/k-exaone"</i>,
+  <b>"settings"</b>: {
+    <b>"baseURL"</b>: <i>"https://api.exaone.ai/v1"</i>,
+    <b>"apiKey"</b>: <i id="key">"{env:EXAONE_API_KEY}"</i>
+  },
+  <b>"reasoning_effort"</b>: <i>"max"</i>
+<span>}</span></code></pre>
+<div class="editorfoot"><span class="en">Profile preview</span><span class="fa" dir="rtl">پیش‌نمایش حساب</span><a href="#config"><span class="en">View full JSON</span><span class="fa" dir="rtl">نمایش فایل کامل</span> <span>↘</span></a></div>
+</div></div>
+</section>
+<section class="section" id="downloads">
+<h2><span class="en">Downloads</span><span class="fa" dir="rtl">دانلود فایل‌ها</span></h2>
+<div class="cards">
+<article><div class="title"><span class="tile"><svg><use href="#code"/></svg></span><div><h3><span class="en">OpenCode config</span><span class="fa" dir="rtl">تنظیمات اوپن‌کد</span></h3><small dir="ltr">JSON · 2.9 KB</small></div></div>
+<p><span class="en">Two manually selectable profiles with Low, High and Max reasoning. The file reads your keys from Windows.</span><span class="fa" dir="rtl">دو حساب با امکان انتخاب دستی و 3 سطح استدلال. کلیدها از متغیرهای محیطی ویندوز خونده می‌شن.</span></p>
+<div class="row"><a class="btn primary" download="opencode.json" href="downloads/opencode.json"><svg><use href="#dl"/></svg><span class="en">Download JSON</span><span class="fa" dir="rtl">دانلود تنظیمات</span></a><button type="button" class="plain" id="reveal"><span class="en">Preview file</span><span class="fa" dir="rtl">مشاهده فایل</span></button></div></article>
+<article><div class="title"><span class="tile orange"><svg><use href="#subs"/></svg></span><div><h3 dir="ltr">Subtitle QC</h3><small dir="ltr">ZIP · 45.6 KB</small></div></div>
+<p><span class="en">Review SRT timing on a timeline, preview fixes and export your edits offline. A bilingual test file is included.</span><span class="fa" dir="rtl">زمان‌بندی زیرنویس رو روی تایم‌لاین ببین، اصلاحات رو بررسی کن و آفلاین خروجی بگیر. فایل تست فارسی و انگلیسی هم داخل بسته‌ست.</span></p>
+<div class="row"><a class="btn primary" download="Subtitle-QC.zip" href="downloads/Subtitle-QC.zip"><svg><use href="#dl"/></svg><span class="en">Download app</span><span class="fa" dir="rtl">دانلود نرم‌افزار</span></a><a href="#run" class="plain"><span class="en">How to run</span><span class="fa" dir="rtl">روش اجرا</span></a></div></article>
+</div>
+<details id="config"><summary><span class="en">Two-account configuration</span><span class="fa" dir="rtl">تنظیمات کامل دو حساب</span></summary>
+<div class="inside"><div class="row spread"><code dir="ltr">opencode.json</code><button class="btn" data-copy="json"><svg><use href="#files"/></svg><span class="en">Copy JSON</span><span class="fa" dir="rtl">کپی تنظیمات</span></button></div><pre dir="ltr" id="json">{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "exaone/k-exaone",
+  "providers": {
+    "exaone": {
+      "name": "EXAONE Account 1",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.exaone.ai/v1",
+        "apiKey": "{env:EXAONE_API_KEY}"
+      },
+      "models": {
+        "k-exaone": {
+          "name": "K-EXAONE Account 1",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "temperature": true
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "body": {
+            "reasoning_effort": "max",
+            "temperature": 1,
+            "top_p": 0.95
+          },
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "exaone2": {
+      "name": "EXAONE Account 2",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.exaone.ai/v1",
+        "apiKey": "{env:EXAONE_API_KEY_2}"
+      },
+      "models": {
+        "k-exaone": {
+          "name": "K-EXAONE Account 2",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "temperature": true
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "body": {
+            "reasoning_effort": "max",
+            "temperature": 1,
+            "top_p": 0.95
+          },
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+</pre></div></details>
+<details id="run"><summary><span class="en">How to open Subtitle QC</span><span class="fa" dir="rtl">راهنمای اجرای برنامه زیرنویس</span></summary>
+<div class="inside"><p><span class="en">Extract the entire ZIP into its own folder and open this file in a browser.</span><span class="fa" dir="rtl">فایل فشرده رو کامل در یک پوشه جدا استخراج کن. بعد این فایل رو با مرورگر باز کن.</span></p><code>index.html</code>
+<p><span class="en">Import the included sample to check overlaps, short cues and reading speed. Preview changes before exporting. Some warnings may require manual edits.</span><span class="fa" dir="rtl">نمونه زیر رو وارد کن تا تداخل زمانی، نمایش کوتاه و سرعت خواندن رو بررسی کنی. قبل از خروجی، تغییرات رو ببین. بعضی هشدارها به ویرایش دستی نیاز دارن.</span></p><code>subtitle_test.srt</code>
+<p><span class="en">On Windows, if you have Node.js installed, you can also use the local launcher.</span><span class="fa" dir="rtl">روی ویندوز اگه نود جی‌اس نصبه، می‌تونی از این فایل هم برای اجرای سرور محلی استفاده کنی.</span></p><code>Start Subtitle QC.bat</code></div></details>
+</section>
+<section class="section" id="setup">
+<h2><span class="en">Windows setup</span><span class="fa" dir="rtl">راه‌اندازی در ویندوز</span></h2>
+<div class="steps">
+<article><h3><span class="en">Get your API keys</span><span class="fa" dir="rtl">کلیدهای دسترسی رو بگیر</span></h3>
+<p><span class="en">Sign in to LG’s platform and choose “Get an API Key”. Get one key for each account you’re authorized to use. Keep the keys private. This page never asks for them.</span><span class="fa" dir="rtl">وارد پلتفرم ال‌جی شو و برای هر حسابی که اجازه استفاده ازش رو داری، یک کلید بگیر. کلیدها رو فقط پیش خودت نگه دار. این صفحه ازت کلید نمی‌خواد.</span></p>
+<div class="row"><a class="ext" href="https://docs.exaone.ai/en/docs/overview"><span class="en">Get an API Key</span><span class="fa" dir="rtl">گرفتن کلید از ال‌جی</span> <svg><use href="#arr"/></svg></a><a class="ext" href="https://opencode.ai/desktop"><span class="en">Get OpenCode Desktop</span><span class="fa" dir="rtl">دانلود اوپن‌کد دسکتاپ</span> <svg><use href="#arr"/></svg></a></div>
+</article>
+<article><h3><span class="en">Open your user environment variables</span><span class="fa" dir="rtl">تنظیمات متغیرهای محیطی رو باز کن</span></h3>
+<p><span class="en">Press the Windows key, search for the exact phrase below and open the matching Control Panel result.</span><span class="fa" dir="rtl">کلید ویندوز رو بزن، عبارت زیر رو جست‌وجو کن و نتیجه مربوط به حساب کاربری خودت رو باز کن.</span></p>
+<div class="snippet"><code id="search">Edit environment variables for your account</code><button data-copy="search"><svg><use href="#files"/></svg><span class="en">Copy</span><span class="fa" dir="rtl">کپی</span></button></div>
+<p><span class="en">In the upper section, choose New under User variables. If a name already exists, select it and choose Edit.</span><span class="fa" dir="rtl">در بخش بالایی پنجره، زیر متغیرهای کاربر، گزینه ساخت متغیر جدید رو بزن. برای متغیر موجود، گزینه ویرایش رو انتخاب کن.</span></p>
+<code>User variables → New… / Edit…</code>
+</article>
+<article><h3><span class="en">Save the keys separately</span><span class="fa" dir="rtl">هر کلید رو جدا ذخیره کن</span></h3>
+<p><span class="en">Copy each name below into “Variable name”. In “Variable value”, paste only the corresponding key without quotes, spaces or a Bearer prefix. Click OK after each entry.</span><span class="fa" dir="rtl">نام‌های زیر رو یکی‌یکی در قسمت نام متغیر بذار. برای مقدار هر متغیر فقط خود کلید همون حساب رو بدون فاصله، گیومه یا پیشوند وارد و تأیید کن.</span></p>
+<code class="fa" dir="ltr">Variable name → Variable value → OK</code>
+<div class="vars"><div><b><span class="en">Account 1</span><span class="fa" dir="rtl">حساب 1</span></b><div class="snippet"><code id="var1">EXAONE_API_KEY</code><button data-copy="var1"><svg><use href="#files"/></svg><span class="en">Copy</span><span class="fa" dir="rtl">کپی</span></button></div></div>
+<div><b><span class="en">Account 2</span><span class="fa" dir="rtl">حساب 2</span></b><div class="snippet"><code id="var2">EXAONE_API_KEY_2</code><button data-copy="var2"><svg><use href="#files"/></svg><span class="en">Copy</span><span class="fa" dir="rtl">کپی</span></button></div></div></div>
+<p><span class="en">Confirm all open dialogs with OK. Fully quit OpenCode, including any background process, so it can load the new variables on restart.</span><span class="fa" dir="rtl">همه پنجره‌ها رو با دکمه تأیید ببند. از اوپن‌کد کامل خارج شو تا در اجرای بعدی متغیرهای جدید رو بخونه.</span></p>
+</article>
+<article><h3><span class="en">Add the configuration to your project</span><span class="fa" dir="rtl">فایل تنظیمات رو به پروژه اضافه کن</span></h3>
+<p><span class="en">Download the JSON above and place it in the project’s top-level folder. If a configuration already exists, back it up and merge the two provider entries instead of overwriting your settings.</span><span class="fa" dir="rtl">فایل تنظیمات رو دانلود کن و با نام زیر در پوشه اصلی پروژه بذار. اگه از قبل فایل تنظیمات داری، ازش کپی بگیر و فقط دو ارائه‌دهنده جدید رو به بخش مربوطه اضافه کن.</span></p>
+<code>opencode.json</code>
+<p><span class="en">Reopen OpenCode Desktop and open that folder. Choose the account in the model picker. Account 1 is the default. Choose Low, High or Max, then try this prompt in a new Build session.</span><span class="fa" dir="rtl">همون پوشه رو توی اوپن‌کد باز کن. از فهرست مدل‌ها حساب و سطح استدلال رو انتخاب کن. حساب اول پیش‌فرضه. برای تست، در حالت ساخت یک گفت‌وگوی جدید باز کن و پیام زیر رو بفرست.</span></p>
+<code>K-EXAONE Account 1 / Account 2 · Low / High / Max · Build</code>
+<div class="snippet"><code id="test">Create a file named test.txt containing Hello World.</code><button data-copy="test"><svg><use href="#files"/></svg><span class="en">Copy</span><span class="fa" dir="rtl">کپی</span></button></div>
+<p><span class="en">Check that the file appears in your project and contains the requested text.</span><span class="fa" dir="rtl">ببین فایل توی پوشه پروژه ساخته شده و متن داخلش درسته یا نه.</span></p>
+</article>
+</div>
+</section>
+<section id="video" class="section">
+<div class="feature"><img src="video.webp" loading="lazy" alt="K-EXAONE · TunnelLab" width="800" height="450">
+<div><h2><span class="en">Video walkthrough</span><span class="fa" dir="rtl">آموزش ویدیویی</span></h2>
+<p><span class="en">This Persian walkthrough covers connecting the model, building Subtitle QC and testing it with an SRT file.</span><span class="fa" dir="rtl">توی این ویدیو مراحل اتصال مدل به اوپن‌کد، ساخت ابزار زیرنویس و بررسی خروجی با یک فایل نمونه رو می‌بینی.</span></p>
+<span class="soon"><span class="en">Coming soon</span><span class="fa" dir="rtl">به‌زودی</span></span><a id="watch" class="btn primary" hidden><span class="en">Watch on YouTube</span><span class="fa" dir="rtl">تماشا در یوتیوب</span></a></div>
+</div></section>
+<section id="faq" class="section"><h2><span class="en">Common questions</span><span class="fa" dir="rtl">سؤالات متداول</span></h2>
+<details><summary><span class="en">Can I switch accounts automatically?</span><span class="fa" dir="rtl">حساب‌ها خودکار عوض می‌شن؟</span></summary><div class="inside"><span class="en">No. Select a profile manually in OpenCode. Only use accounts you’re authorized to access. LG prohibits using multiple accounts or keys to bypass usage limits.</span><span class="fa" dir="rtl">نه، خودت از فهرست مدل‌ها انتخاب می‌کنی. فقط از حساب‌هایی استفاده کن که اجازه دسترسی بهشون رو داری. ال‌جی استفاده از چند حساب یا کلید برای دور زدن سقف مصرف رو ممنوع کرده.</span></div></details>
+<details><summary><span class="en">Why does the second key return an error?</span><span class="fa" dir="rtl">چرا کلید دوم خطا می‌ده؟</span></summary><div class="inside"><span class="en">Check the exact variable name, especially the final underscore and 2. Reopen the Windows dialog to verify the value is just the key. Restart OpenCode completely. If the key has expired, replace it in Windows. Never paste it in chat or into a shared file.</span><span class="fa" dir="rtl">نام متغیر دوم، به‌خصوص خط زیر و عدد 2 انتهاش رو بررسی کن. مقدار باید فقط خود کلید باشه. اوپن‌کد رو کامل ببند و دوباره باز کن. اگه کلید منقضی شده، در ویندوز جایگزینش کن. کلیدت رو در چت یا فایل اشتراکی نذار.</span></div></details>
+<details><summary><span class="en">What if the reasoning level is rejected?</span><span class="fa" dir="rtl">اگه مدل سطح استدلال رو قبول نکرد، چیکار کنم؟</span></summary><div class="inside"><span class="en">Start a fresh session with Low, High or Max. Medium isn’t supported by this endpoint. The downloaded config targets OpenCode v2 and uses Max by default.</span><span class="fa" dir="rtl">با یکی از 3 سطح پایین، بالا یا حداکثر یک گفت‌وگوی تازه باز کن. مدل از سطح متوسط پشتیبانی نمی‌کنه. این فایل برای نسخه 2 اوپن‌کد تنظیم شده و سطح پیش‌فرضش حداکثره.</span></div></details>
+<details><summary><span class="en">Does the app need a model key?</span><span class="fa" dir="rtl">برای استفاده از ابزار زیرنویس هم کلید می‌خوام؟</span></summary><div class="inside"><span class="en">No. Subtitle QC processes files locally. The API keys are only for connecting OpenCode to LG’s online model.</span><span class="fa" dir="rtl">نه، ابزار زیرنویس فایل رو روی کامپیوتر خودت پردازش می‌کنه. کلیدها فقط برای اتصال اوپن‌کد به مدل آنلاین ال‌جی هستن.</span></div></details>
+<details><summary><span class="en">Is the API free for commercial work?</span><span class="fa" dir="rtl">می‌تونم از مدل برای کار تجاری استفاده کنم؟</span></summary><div class="inside"><span class="en">LG currently offers free API access with usage limits. Its platform terms restrict use of the service and its output to non-commercial purposes.</span><span class="fa" dir="rtl">دسترسی فعلی رایگانه و سقف مصرف داره. طبق شرایط پلتفرم ال‌جی، استفاده از سرویس و خروجی مدل به کاربردهای غیرتجاری محدود می‌شه.</span>
+<div class="row"><a class="ext" href="https://docs.exaone.ai/en/terms/terms-of-service"><span class="en">Terms of use</span><span class="fa" dir="rtl">شرایط استفاده</span> ↗</a><a class="ext" href="https://docs.exaone.ai/en/docs/rate-limits"><span class="en">Rate limits</span><span class="fa" dir="rtl">محدودیت مصرف</span> ↗</a></div></div></details>
+</section>
+</main>
+<footer><div class="wrap bar"><a dir="ltr" href="https://www.youtube.com/@Tunnellab">TunnelLab ↗</a><a href="https://docs.exaone.ai/en/docs/agent-start"><span class="en">Official setup guide</span><span class="fa" dir="rtl">راهنمای رسمی اتصال</span> ↗</a><a href="#top"><span class="en">Back to top</span><span class="fa" dir="rtl">بازگشت به بالا</span> ↑</a></div></footer>
+</body></html>
